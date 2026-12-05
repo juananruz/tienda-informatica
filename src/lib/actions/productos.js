@@ -30,11 +30,18 @@ export async function createProducto(prevState, formData) {
   }
 
   try {
-
-    if (imagenUrl?.size > 0)
+    if (imagenUrl?.size > 0) {
       imagenUrl = await imageUpload(imagenUrl, 'tienda-informatica/productos')
-    else
+
+      if (!imagenUrl) {
+        return {
+          type: "error",
+          message: "Error al subir la imagen a Cloudinary"
+        }
+      }
+    } else {
       imagenUrl = null
+    }
 
     await prisma.producto.create({
       data: {
@@ -82,11 +89,18 @@ export async function updateProducto(prevState, formData) {
   }
 
   try {
-
-    if (imagenUrl?.size > 0)
+    if (imagenUrl?.size > 0) {
       imagenUrl = await imageUpload(imagenUrl, 'tienda-informatica/productos')
-    else
+
+      if (!imagenUrl) {
+        return {
+          type: "error",
+          message: "Error al subir la imagen a Cloudinary"
+        }
+      }
+    } else {
       imagenUrl = null
+    }
 
     await prisma.producto.update({
       where: { id },

@@ -20,11 +20,18 @@ export async function createMarca(prevState, formData) {
   }
 
   try {
-
-    if (imagenUrl?.size > 0)
+    if (imagenUrl?.size > 0) {
       imagenUrl = await imageUpload(imagenUrl, 'tienda-informatica/marcas')
-    else
+
+      if (!imagenUrl) {
+        return {
+          type: "error",
+          message: "Error al subir la imagen a Cloudinary"
+        }
+      }
+    } else {
       imagenUrl = null
+    }
 
     await prisma.marca.create({
       data: {
@@ -67,11 +74,18 @@ export async function updateMarca(prevState, formData) {
   }
 
   try {
-
-    if (imagenUrl?.size > 0)
+    if (imagenUrl?.size > 0) {
       imagenUrl = await imageUpload(imagenUrl, 'tienda-informatica/marcas')
-    else
+
+      if (!imagenUrl) {
+        return {
+          type: "error",
+          message: "Error al subir la imagen a Cloudinary"
+        }
+      }
+    } else {
       imagenUrl = null
+    }
 
     await prisma.marca.update({
       where: { id },

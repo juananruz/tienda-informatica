@@ -28,11 +28,18 @@ export async function createCategoria(prevState, formData) {
   }
 
   try {
-
-    if (imagenUrl?.size > 0)
+    if (imagenUrl?.size > 0) {
       imagenUrl = await imageUpload(imagenUrl, 'tienda-informatica/categorias')
-    else
+
+      if (!imagenUrl) {
+        return {
+          type: "error",
+          message: "Error al subir la imagen a Cloudinary"
+        }
+      }
+    } else {
       imagenUrl = null
+    }
 
     await prisma.categoria.create({
       data: {
@@ -75,11 +82,18 @@ export async function updateCategoria(prevState, formData) {
   }
 
   try {
-
-    if (imagenUrl?.size > 0)
+    if (imagenUrl?.size > 0) {
       imagenUrl = await imageUpload(imagenUrl, 'tienda-informatica/categorias')
-    else
+
+      if (!imagenUrl) {
+        return {
+          type: "error",
+          message: "Error al subir la imagen a Cloudinary"
+        }
+      }
+    } else {
       imagenUrl = null
+    }
 
     await prisma.categoria.update({
       where: { id },

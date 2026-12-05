@@ -15,7 +15,7 @@ import { defaultImage } from '@/lib/constants'
 
 export async function generateStaticParams() {
     const marcas = await getMarcasIdNombre()
-    if (!marcas) return []
+    if (!marcas?.length) return [{ id: '0' }]
 
     return marcas.map((marca) => ({
         id: String(marca.id),

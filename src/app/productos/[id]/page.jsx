@@ -14,7 +14,7 @@ import { defaultImage } from '@/lib/constants'
 
 export async function generateStaticParams() {
     const productos = await getProductosIdNombre()
-    if (!productos) return []
+    if (!productos?.length) return [{ id: '0' }]
 
     return productos.map((producto) => ({
         id: String(producto.id),

@@ -23,8 +23,8 @@ export async function getCategorias() {
 
         return categorias;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -46,8 +46,8 @@ export async function getCategoria(id) {
 
         return categoria;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -66,8 +66,8 @@ export async function getCategoriasIdNombre() {
 
         return categorias;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -86,7 +86,7 @@ export async function getCategoriasSinProductos() {
 
         return categorias;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }

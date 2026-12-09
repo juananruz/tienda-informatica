@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 import { CardCategoria, Card2Categoria, CreateCategoria, DeleteCategoria, UpdateCategoria, ViewCategoria } from '@/components/categorias'
 import { getCategorias, getCategoriasSinProductos } from '@/lib/data/categorias'
 import { getProductosIdNombre } from '@/lib/data/productos'
@@ -27,6 +28,7 @@ export default function Page() {
 }
 
 const Content = async () => {
+    await connection()
     const [categorias, productosIdNombre] = await Promise.all([
         getCategorias(),
         getProductosIdNombre()
@@ -60,6 +62,7 @@ const Content = async () => {
 }
 
 const SinProductos = async () => {
+    await connection()
     const categorias = await getCategoriasSinProductos()
 
     return (

@@ -21,8 +21,8 @@ export async function getProductos() {
 
         return productos
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -45,8 +45,8 @@ export async function getProducto(id) {
 
         return producto;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -65,8 +65,8 @@ export async function getProductosIdNombre() {
 
         return productos;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -83,8 +83,8 @@ export async function getProductosSinMarca() {
 
         return productos;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -103,7 +103,7 @@ export async function getProductosSinCategoria() {
 
         return productos;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }

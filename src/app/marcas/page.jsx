@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 import { CardMarca, Card2Marca, CreateMarca, DeleteMarca, UpdateMarca, ViewMarca } from '@/components/marcas'
 import { getMarcas, getMarcasSinProductos } from '@/lib/data/marcas'
 import { getProductosIdNombre } from '@/lib/data/productos'
@@ -27,6 +28,7 @@ export default function Page() {
 }
 
 const Content = async () => {
+    await connection()
     const [marcas, productosIdNombre] = await Promise.all([
         getMarcas(),
         getProductosIdNombre()
@@ -60,6 +62,7 @@ const Content = async () => {
 }
 
 const SinProductos = async () => {
+    await connection()
     const marcas = await getMarcasSinProductos()
 
     return (

@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 import { Spinner } from '@/components/simpleui'
 import { DeleteProducto, UpdateProducto } from '@/components/productos'
 import { getProducto, getProductosIdNombre } from '@/lib/data/productos'
@@ -36,6 +37,7 @@ export default function Page({ params }) {
 }
 
 const Content = async ({ params }) => {
+    await connection()
     const { id } = await params
 
     const [producto, marcasIdNombre, categoriasIdNombre] = await Promise.all([

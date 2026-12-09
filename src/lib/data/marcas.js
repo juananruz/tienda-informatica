@@ -19,8 +19,8 @@ export async function getMarcas() {
 
         return marcas;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -40,8 +40,8 @@ export async function getMarca(id) {
 
         return marca;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -60,8 +60,8 @@ export async function getMarcasIdNombre() {
 
         return marcas;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }
 
@@ -80,7 +80,7 @@ export async function getMarcasSinProductos() {
 
         return marcas;
     } catch (error) {
-
-        return null;
+        console.error(error);
+        throw error;
     }
 }

@@ -1,9 +1,9 @@
+import { connection } from 'next/server'
 import { Spinner } from '@/components/simpleui';
 import prisma from '@/lib/prisma';
 import { ArrowRight, Layers, Package, Tags } from 'lucide-react';
 import Link from "next/link";
 import { Suspense } from 'react';
-import { cacheTag } from 'next/cache';
 
 function CardIcon({ children }) {
   return (
@@ -127,8 +127,7 @@ export default function Home() {
 }
 
 const TotalProductos = async () => {
-  'use cache'
-  cacheTag('productos')
+    await connection()
 
   const productos = await prisma.producto.count();
   return (
@@ -137,8 +136,7 @@ const TotalProductos = async () => {
 }
 
 const TotalMarcas = async () => {
-  'use cache'
-  cacheTag('marcas')
+    await connection()
 
   const marcas = await prisma.marca.count();
   return (
@@ -147,8 +145,7 @@ const TotalMarcas = async () => {
 }
 
 const TotalCategorias = async () => {
-  'use cache'
-  cacheTag('categorias')
+    await connection()
 
   const categorias = await prisma.categoria.count();
   return (

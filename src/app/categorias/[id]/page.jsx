@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 import Link from "next/link"
 import { ArrowLeft, Layers } from "lucide-react"
 import { notFound } from "next/navigation"
@@ -37,6 +38,7 @@ export default function Page({ params }) {
 }
 
 const Content = async ({ params }) => {
+    await connection()
     const { id } = await params
 
     const [categoria, productosIdNombre] = await Promise.all([

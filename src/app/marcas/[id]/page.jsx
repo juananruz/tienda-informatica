@@ -3,7 +3,7 @@ import { ArrowLeft, Tags } from "lucide-react"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { ViewTransition } from "@/components/view-transition"
-import Image from 'next/image'
+import Image from '@/components/SafeImage';
 
 import { getProductosIdNombre } from "@/lib/data/productos"
 import { getMarca, getMarcasIdNombre } from "@/lib/data/marcas"

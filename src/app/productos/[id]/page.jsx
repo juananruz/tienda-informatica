@@ -7,7 +7,7 @@ import { Suspense } from "react"
 import { ViewTransition } from "@/components/view-transition"
 import { ArrowLeft, Package } from 'lucide-react'
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from '@/components/SafeImage';
 import { BackLink } from '@/components/simpleui'
 import { notFound } from 'next/navigation'
 import { defaultImage } from '@/lib/constants'

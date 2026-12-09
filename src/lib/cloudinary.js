@@ -11,12 +11,23 @@ if (!process.env.CLOUDINARY_URL) {
 
 export default cloudinary
 
-export async function imageUpload(file, folder = 'tienda-informatica') {
-    try {
-        const buffer = Buffer.from(await file.arrayBuffer());
+function uploadStream(buffer, upload) {
+    return new Promise((resolve, reject) => {
+        const stream = upload((error, result) => {
+            if (error) reject(error);
+            else resolve(result);
+        });
 
-        const result = await new Promise((resolve, reject) => {
-            const stream = cloudinary.uploader.upload_stream(
+        stream.end(buffer);
+    });
+}
+
+export async function imageUpload(file, folder = 'tienda-informatica') {
+    const buffer = Buffer.from(await file.arrayBuffer());
+
+    try {
+        const result = await uploadStream(buffer, (callback) =>
+            cloudinary.uploader.upload_stream(
                 {
                     invalidate: true,
                     asset_folder: folder,
@@ -26,18 +37,30 @@ export async function imageUpload(file, folder = 'tienda-informatica') {
                     crop: "fill",
                     gravity: "center",
                 },
-                (error, result) => {
-                    if (error) reject(error);
-                    else resolve(result);
-                }
-            );
-
-            stream.end(buffer);
-        });
+                callback
+            )
+        );
 
         return result.secure_url;
     } catch (error) {
-        console.error(error);
+        console.error('Subida firmada fallida:', error?.message ?? error);
+    }
+
+    const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+    if (!preset) return null;
+
+    try {
+        const result = await uploadStream(buffer, (callback) =>
+            cloudinary.uploader.unsigned_upload_stream(
+                preset,
+                { folder },
+                callback
+            )
+        );
+
+        return result.secure_url;
+    } catch (error) {
+        console.error('Subida con upload preset fallida:', error?.message ?? error);
         return null;
     }
 }

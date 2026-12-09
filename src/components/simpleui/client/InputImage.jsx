@@ -38,6 +38,7 @@ export const InputImage = ({
             onClick={disabled ? () => { } : dblclickHandler}
             title={label}
             alt="image"
+            onError={(e) => { if (e.currentTarget.src !== defaultImage) e.currentTarget.src = defaultImage }}
         />
         <input
             type="file"

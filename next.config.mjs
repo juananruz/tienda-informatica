@@ -4,6 +4,8 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // Las fotos ya vienen optimizadas desde Cloudinary: se cargan directamente
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',

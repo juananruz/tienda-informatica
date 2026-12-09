@@ -2,7 +2,7 @@
 
 import { Form, Button, CreateIcon, DeleteIcon, Modal, UpdateIcon, ViewIcon, Prefetch } from "@/components/simpleui";
 import { createCategoria, deleteCategoria, updateCategoria } from "@/lib/actions/categorias";
-import Image from 'next/image';
+import Image from '@/components/SafeImage';
 import { defaultImage } from '@/lib/constants';
 import { ViewTransition } from "@/components/view-transition";
 
